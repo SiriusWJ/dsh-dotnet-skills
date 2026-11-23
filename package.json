@@ -1,10 +1,26 @@
 {
   "name": "dsh-dotnet-skills",
   "version": "2.2.5",
-  "private": true,
   "type": "module",
   "description": "Project-scoped .NET skills for DeepSeek Harness: the composer button reads the project, the current model picks from a 203-skill catalog, and the selection is copied into the project (two copies) and kept in sync; optional Microsoft Learn MCP + CLI.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SiriusWJ/dsh-dotnet-skills.git"
+  },
+  "homepage": "https://github.com/SiriusWJ/dsh-dotnet-skills#readme",
+  "bugs": {
+    "url": "https://github.com/SiriusWJ/dsh-dotnet-skills/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "dotnet",
+    "csharp",
+    "skills",
+    "mcp"
+  ],
   "exports": {
     ".": "./index.js",
     "./client": "./client/client.js",
@@ -40,5 +56,8 @@
   },
   "engines": {
     "dsh": ">=0.2.2-rc.1 <0.3.0"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
