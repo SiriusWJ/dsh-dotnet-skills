@@ -2,6 +2,8 @@
 
 English | [中文](./README.zh.md)
 
+[![Listed on dsh-plugin.org](https://dsh-plugin.org/badges/listed.svg)](https://dsh-plugin.org/plugins/siriuswj/dsh-dotnet-skills)
+
 Project-scoped .NET skills for DeepSeek Harness. A composer button reads the project, asks the current model which of 203 catalog skills actually fit, and copies only those into the project — plus an optional Microsoft Learn MCP server and its `mslearn` CLI.
 
 Nothing is mirrored into the user skill root: another project, or another user, never sees this project's selection.

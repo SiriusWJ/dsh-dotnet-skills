@@ -1,5 +1,7 @@
 # dsh-dotnet-skills
 
+[![Listed on dsh-plugin.org](https://dsh-plugin.org/badges/listed.svg)](https://dsh-plugin.org/plugins/siriuswj/dsh-dotnet-skills)
+
 面向项目的 .NET 技能注入插件，为 DeepSeek Harness 而生。composer 上的一个按钮会读取当前项目，让**当前模型**从 203 个目录技能里挑出真正合适的，只把那些复制进项目；另外可按工作目录开启 Microsoft Learn MCP 服务器并自动准备 `mslearn` CLI。
 
 英文版见 [README.md](./README.md)。
