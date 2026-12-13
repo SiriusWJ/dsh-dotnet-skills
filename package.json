@@ -1,6 +1,6 @@
 {
   "name": "dsh-dotnet-skills",
-  "version": "2.2.7",
+  "version": "2.2.8",
   "type": "module",
   "description": "Project-scoped .NET skills for DeepSeek Harness: the composer button reads the project, the current model picks from a 203-skill catalog, and the selection is copied into the project (two copies) and kept in sync; optional Microsoft Learn MCP + CLI.",
   "license": "MIT",
@@ -55,7 +55,7 @@
     "@deepseek-ai/schemastery": "^3.19.0"
   },
   "engines": {
-    "dsh": ">=0.2.2-rc.1 <0.3.0"
+    "dsh": ">=0.2.2-rc.1 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0"
   },
   "publishConfig": {
     "access": "public"
