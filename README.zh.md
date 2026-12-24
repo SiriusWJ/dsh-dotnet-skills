@@ -41,10 +41,12 @@ composer 按钮（dotnet技能）
 
 | 项 | 要求 |
 |---|---|
-| DeepSeek Harness | `>=0.2.2-rc.1 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0`，通过 `engines.dsh` 声明——不在该范围的宿主会直接拒绝安装，而不是装上半残 |
+| DeepSeek Harness | `>=0.2.2-rc.1 <0.3.0-0 \|\| >=0.3.0-rc.1 <0.4.0-0 \|\| ^0.4.0-alpha.1`（`engines.dsh`） |
+| 项目目录 | 仅支持本机会话。使用远程执行主机时，插件不会扫描或写入本地占位目录。 |
 | Node.js | 跟随运行中的 DSH（22+） |
 | DSH 进程 PATH 中有 `git` | 用于拉取目录；可用 `gitCommand` 覆盖 |
 | 网络 | 目录需要 `github.com`；仅在开启 Learn MCP 时才访问 `learn.microsoft.com` |
+
 ## 目录布局
 
 ```text

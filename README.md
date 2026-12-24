@@ -41,7 +41,8 @@ Only the skills a project actually needs are copied into it; the catalog itself 
 
 | Item | Value |
 |---|---|
-| DeepSeek Harness | `>=0.2.2-rc.1 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0`, declared as `engines.dsh` — a host outside that range refuses the install instead of half-working |
+| DeepSeek Harness | `>=0.2.2-rc.1 <0.3.0-0 \|\| >=0.3.0-rc.1 <0.4.0-0 \|\| ^0.4.0-alpha.1` (`engines.dsh`) |
+| Project directory | Local sessions only. The plugin does not scan or write to a remote execution host's local placeholder. |
 | Node.js | whatever the running DSH uses (22+) |
 | `git` on the DSH process's PATH | needed for the catalog checkout; override with `gitCommand` |
 | Network | `github.com` for the catalog, `learn.microsoft.com` only when the Learn MCP server is on |

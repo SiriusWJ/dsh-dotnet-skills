@@ -508,20 +508,6 @@ function sessionById(ctx, sessionId) {
   return null;
 }
 
-function cwdOf(ctx, session) {
-  try {
-    const working = ctx.get("workingDirectory");
-    if (working !== null && working !== undefined && typeof working.get === "function") {
-      const directory = working.get(session);
-      if (typeof directory === "string" && directory !== "") return directory;
-    }
-  } catch {
-    /* fall back to the session header */
-  }
-  const candidate = session?.cwd ?? session?.header?.cwd;
-  return typeof candidate === "string" && candidate !== "" ? candidate : null;
-}
-
 /** DSH's own project rule: the nearest ancestor that contains `.git`. */
 function projectRootOf(cwd) {
   let directory = cwd;
@@ -541,8 +527,11 @@ function projectRootOf(cwd) {
 function resolveProject(ctx, sessionId) {
   const session = sessionId === undefined || sessionId === null ? null : sessionById(ctx, sessionId);
   if (session === null) return { error: "no live session for that id" };
-  const cwd = cwdOf(ctx, session);
-  if (cwd === null) return { error: "this session reports no working directory" };
+  // A remote session's local working directory is only a placeholder, not the project.
+  const working = ctx.get("workingDirectory");
+  if (working?.host?.(session)) return { error: ".NET skills require a local session, not a remote execution host" };
+  const cwd = working?.get?.(session) ?? session.cwd ?? session.header?.cwd;
+  if (typeof cwd !== "string" || !cwd) return { error: "this session reports no working directory" };
   return { root: projectRootOf(cwd), cwd };
 }
 

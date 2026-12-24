@@ -72,6 +72,7 @@ window.__ModuleLoader__.load({
         savedNotice: '已保存',
         rejectedNotice: '未保存：值被拒绝',
         cfgUnavailable: '当前配置不可编辑',
+        cfgLoading: '正在读取设置…',
         cfgHint: '保存后会重启该插件并立即生效',
         hoursUnit: '小时',
         dayUnit: '天',
@@ -123,6 +124,7 @@ window.__ModuleLoader__.load({
         savedNotice: 'saved',
         rejectedNotice: 'not saved: value rejected',
         cfgUnavailable: 'this configuration is not editable here',
+        cfgLoading: 'Loading settings…',
         cfgHint: 'saving restarts the plugin and applies at once',
         hoursUnit: 'h',
         dayUnit: 'day',
@@ -878,28 +880,27 @@ window.__ModuleLoader__.load({
         selectMaxSkills: Number(source.selectMaxSkills) || 10,
       })
 
-      const loadSettings = React.useCallback(async () => {
-        try {
-          const payload = await request(SETTINGS_ENDPOINT)
-          if (payload === null || payload.ok !== true) return
+      React.useEffect(() => {
+        let active = true
+        request(SETTINGS_ENDPOINT).then((payload) => {
+          if (!active) return
+          if (!payload?.ok || !payload.settings) throw new Error('Missing settings')
           setSettings(payload.settings)
-          setDraft((current) => current ?? read(payload.settings))
-        } catch {
-          /* the note below reports the failure when saving */
-        }
+          setDraft(read(payload.settings))
+        }).catch(() => {
+          if (active) setSettings(false)
+        })
+        return () => { active = false }
       }, [])
 
+      if (settings === false) return h('span', { role: 'status' }, strings.cfgUnavailable)
+      if (draft === null || settings === null) return h('span', { role: 'status' }, strings.cfgLoading)
       if (props && props.view === 'summary') {
         return h(
           'span',
           null,
-          `${strings.refreshInterval} ${intervalText(settings ? settings.intervalHours : FALLBACK_INTERVALS[0], strings)} · ${strings.maxPicks} ${
-            settings ? settings.selectMaxSkills : 10
-          }`,
+          `${strings.refreshInterval} ${intervalText(settings.intervalHours, strings)} · ${strings.maxPicks} ${settings.selectMaxSkills}`,
         )
-      }
-      if (draft === null || settings === null) {
-        return h('p', { className: 'dsdk-cfg-note' }, strings.analysing)
       }
 
       const save = async () => {

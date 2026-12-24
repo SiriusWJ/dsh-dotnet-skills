@@ -4,7 +4,8 @@ import { mkdtempSync, mkdirSync, writeFileSync, existsSync, rmSync } from "node:
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describeProject, looksLikeDotnet } from "../lib/project.js";
-import { parseSelection } from "../lib/select.js";
+import assert from "node:assert/strict";
+import { parseSelection, selectSkills, cachedSelection } from "../lib/select.js";
 import { applyProject, injectProject, clearProject, readInjection, skillsDir } from "../lib/inject.js";
 
 const root = mkdtempSync(join(tmpdir(), "dsh-dotnet-skills-"));
@@ -40,6 +41,22 @@ try {
   if (parsed.reasons.msbuild !== "build") throw new Error("reason was not kept");
   const arrayForm = parseSelection('[{"name":"coverlet"}]', catalog);
   if (arrayForm.suggested[0] !== "coverlet") throw new Error("bare array form failed");
+
+  // DSH may finish a stream with a failure instead of rejecting its iterator.
+  const services = {
+    agentDefaultModel: { currentSelection: () => ({ provider: "fixture", model: "test" }) },
+    llm: { async *stream() {
+      yield { type: "reasoning-delta", text: '["coverlet"]' };
+      yield { type: "text-delta", text: '["xunit"]' };
+      yield { type: "finish", reason: finish };
+    } },
+  };
+  const select = () => selectSkills({ get: (name) => services[name] }, { key: root, description, catalog });
+  let finish = { kind: "error", failure: { message: "fixture failure" } };
+  await assert.rejects(select, /fixture failure/);
+  assert.equal(cachedSelection(root), null);
+  finish = { kind: "stop" };
+  assert.deepEqual((await select()).suggested, ["xunit"]);
 
   // Injection provenance: the model may only remove what it added.
   const fixture = (name) => {
